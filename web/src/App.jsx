@@ -2,7 +2,8 @@ import { useEffect, useState, useCallback } from 'react';
 import Landing from './pages/Landing';
 import Workspace from './workspace/Workspace';
 import AccessKeyModal from './components/AccessKeyModal';
-import { api, AUTH_EVENT } from './lib/api';
+import WakeScreen from './components/WakeScreen';
+import { api, AUTH_EVENT, wakeBackend } from './lib/api';
 
 // Hash routes: #/ (landing) and #/app (workspace). Hash routing keeps the
 // build servable from any static host without rewrite rules.
@@ -44,21 +45,32 @@ export default function App() {
   const route = useRoute();
   const theme = useTheme();
   const [needsKey, setNeedsKey] = useState(false);
+  const [backend, setBackend] = useState('waking');   // waking | ready | failed
+
+  // Start waking a sleeping backend as soon as anyone opens the site, so it is
+  // usually up by the time they reach the workspace.
+  const wake = useCallback(() => {
+    setBackend('waking');
+    wakeBackend().then(() => setBackend('ready'), () => setBackend('failed'));
+  }, []);
+  useEffect(() => { wake(); }, [wake]);
 
   useEffect(() => {
-    if (route !== 'app') return undefined;
+    if (route !== 'app' || backend !== 'ready') return undefined;
     api.checkAuth()
       .then((r) => { if (r.required && !r.valid) setNeedsKey(true); })
       .catch(() => { /* backend down: requests will show errors */ });
     const on = () => setNeedsKey(true);
     window.addEventListener(AUTH_EVENT, on);
     return () => window.removeEventListener(AUTH_EVENT, on);
-  }, [route]);
+  }, [route, backend]);
 
   return (
     <>
-      {route === 'app' ? <Workspace theme={theme} authReady={!needsKey} /> : <Landing theme={theme} />}
-      {route === 'app' && needsKey && <AccessKeyModal onAuthorized={() => setNeedsKey(false)} />}
+      {route !== 'app' && <Landing theme={theme} />}
+      {route === 'app' && backend !== 'ready' && <WakeScreen failed={backend === 'failed'} onRetry={wake} />}
+      {route === 'app' && backend === 'ready' && <Workspace theme={theme} authReady={!needsKey} />}
+      {route === 'app' && backend === 'ready' && needsKey && <AccessKeyModal onAuthorized={() => setNeedsKey(false)} />}
     </>
   );
 }

@@ -860,6 +860,12 @@ async def upload(
 
 # ── Status / metrics ──────────────────────────────────────────────────────────
 
+@app.get("/health")
+async def health():
+    """Cheap liveness probe: the frontend polls it while a sleeping host wakes up."""
+    return {"status": "ok"}
+
+
 @app.get("/auth/check")
 async def auth_check(x_api_key: Optional[str] = Header(default=None, alias="X-Api-Key")):
     """

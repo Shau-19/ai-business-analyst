@@ -40,6 +40,32 @@ async function request(path, { method = 'GET', body, headers: h = {}, signal } =
   return data;
 }
 
+// Free hosts (Render) put the backend to sleep when idle; the first request
+// then waits while it boots and loads its models. Poll /health until it answers.
+// One shared loop: the landing page starts it early, the workspace waits on it.
+let wakePromise = null;
+export function wakeBackend({ attemptMs = 15000, pauseMs = 2500, giveUpMs = 240000 } = {}) {
+  if (wakePromise) return wakePromise;
+  wakePromise = (async () => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < giveUpMs) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), attemptMs);
+      try {
+        const res = await fetch(BASE + '/health', { signal: ctrl.signal, cache: 'no-store' });
+        // A waking host can answer 200 with its own HTML page, so check the body.
+        const data = res.ok ? await res.json().catch(() => null) : null;
+        if (data?.status === 'ok') return true;
+      } catch { /* asleep, booting, or no CORS headers yet */ }
+      finally { clearTimeout(timer); }
+      await new Promise((r) => setTimeout(r, pauseMs));
+    }
+    wakePromise = null;                // let "Try again" start a fresh loop
+    throw new Error('backend did not wake');
+  })();
+  return wakePromise;
+}
+
 export const api = {
   checkAuth: () => request('/auth/check'),
 

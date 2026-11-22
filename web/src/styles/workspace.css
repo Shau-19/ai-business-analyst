@@ -302,3 +302,21 @@
   .tb-add { padding: 0 12px; }
   .msg-user p { max-width: 90%; }
 }
+
+/* ── wake screen (backend cold start) ─────────────────────────────────── */
+.wake { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); color: var(--ink); }
+.wake-card { width: min(100%, 420px); display: grid; justify-items: center; gap: 10px; text-align: center; animation: rise .4s var(--ease) both; }
+.wake-wheel { position: relative; width: 120px; height: 120px; margin-bottom: 14px; display: grid; place-items: center; }
+.wake-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 1.6s linear infinite; }
+.wake-track { fill: none; stroke: var(--border); stroke-width: 6; }
+.wake-arc { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 28 72; animation: wake-breathe 1.6s var(--ease) infinite alternate; }
+.wake-mark { display: grid; place-items: center; animation: wake-pulse 2.4s ease-in-out infinite; }
+.wake-wheel.is-stopped .wake-ring { animation: none; }
+.wake-wheel.is-stopped .wake-arc { stroke: var(--critical); stroke-dasharray: 100 0; animation: none; opacity: .5; }
+.wake-wheel.is-stopped .wake-mark { animation: none; }
+.wake-title { font-size: var(--t-xl); font-weight: 600; margin: 0; line-height: 1.2; }
+.wake-text { color: var(--muted); font-size: var(--t-base); line-height: 1.45; margin: 0; max-width: 36ch; min-height: 2.9em; }
+.wake-clock { font-family: var(--font-mono); font-size: var(--t-sm); font-variant-numeric: tabular-nums; color: var(--muted); margin: 0; }
+.wake .btn { margin-top: 6px; }
+@keyframes wake-breathe { from { stroke-dasharray: 18 82; } to { stroke-dasharray: 46 54; } }
+@keyframes wake-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(.94); } }
