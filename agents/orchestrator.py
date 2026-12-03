@@ -33,6 +33,7 @@ from agents.session_rag import SessionAwareRAGAgent
 from agents.forecast_agent import ForecastAgent, PROPHET_AVAILABLE
 from database.db_manager import DatabaseManager
 from tools.driver_analysis import analyze as driver_analyze, is_why_question
+from agents.investigator import Investigator
 from config import settings, ENABLE_HYBRID_CSV
 from utils.llm import make_llm
 from utils.logger import logger, log_section
@@ -89,6 +90,10 @@ class OrchestratorAgent(A2AAgent):
 
         # Synthesis LLM for HYBRID responses that need both sources merged
         self.synthesis_llm = make_llm(temperature=0.1)
+
+        # Multi-step questions across documents and data (agents/investigator.py)
+        self.investigator = Investigator(self.rag_agent, self.sql_agent,
+                                         plan_llm=self.routing_llm, write_llm=self.synthesis_llm)
 
         self.routing_prompt = PromptTemplate(
             input_variables=["question", "document_files"],
@@ -505,11 +510,16 @@ Question: {question}""",
         conversation_id: str = None,
         value_col: Optional[str] = None,
         want_chart: bool = False,
+        investigate: Optional[bool] = None,
     ) -> Dict[str, Any]:
         """
         want_chart=True is used by the Dashboard: the answer must be a chart
         built from the uploaded data, so any non-forecast question in a CSV
         session goes to SQL and the SQL agent always attempts a chart.
+
+        investigate: None = plan every question in a session with documents
+        and take the multi-step route when the plan has 2+ steps; False = never
+        (the single-shot baseline, used by the evaluation); True = always.
         """
         log_section("ORCHESTRATING QUERY")
         logger.info(f"❓  Question: {question}")
@@ -537,6 +547,16 @@ Question: {question}""",
                 analysis = await self._driver_analysis(question, conversation_id)
                 if analysis:
                     return analysis
+
+            # ── MULTI-STEP INVESTIGATION ─────────────────────────────────────
+            # Questions that need one fact to find another ("the courier that
+            # replaced SwiftShip" -> its account manager), or facts from several
+            # files and the data together. One-step plans fall through.
+            if (not want_chart and investigate is not False
+                    and classification not in ("FORECAST", "GENERAL")):
+                investigated = await self._investigate(question, conversation_id, force=bool(investigate))
+                if investigated:
+                    return investigated
 
             # ── FORECAST ─────────────────────────────────────────────────────
             if classification == "FORECAST":
@@ -583,6 +603,7 @@ Question: {question}""",
                     "question": question, "allowed_tables": session_tables,
                     "conversation_id": conversation_id, "want_chart": want_chart,
                 })
+                result = await asyncio.to_thread(self._check_sql_conditions, question, session_tables, result)
                 result.update({
                     "routing":        "sql",
                     "agent":          "sql_agent",
@@ -764,6 +785,49 @@ Question: {question}""",
                 result["explanation"] = result["answer"]
                 result["sources"] = [s for s in rag.get("sources", []) if s.get("type") != "csv"]
         return result
+
+    def _check_sql_conditions(self, question: str, tables, result: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        A value the question names ("West") that appears in neither the SQL
+        nor its rows means the query answered a different question: "West's
+        Paid Social spend" ran on a table with no region and returned the
+        national total, worded as West's. Say it can't be answered instead.
+        """
+        sql = result.get("sql_query") or ""
+        if not (result.get("success") and sql and result.get("data")):
+            return result
+        try:
+            from agents.investigator import ignored_values
+            haystack = sql + " " + json.dumps(result["data"][:50], default=str)
+            skipped = ignored_values(question, haystack, self.investigator.data_values(tables))
+        except Exception as e:
+            logger.warning(f"⚠️  Condition check skipped: {e}")
+            return result
+        if not skipped:
+            return result
+        names = ", ".join(f"“{v}”" for v in skipped)
+        logger.info(f"🚫  SQL ignored {names}; answer withheld")
+        msg = (f"This information is not available in the uploaded data: the query couldn't apply {names} "
+               f"to the table it needed, so any number would answer a different question.")
+        return {**result, "answer": msg, "explanation": msg, "data": [], "row_count": 0, "plot": None}
+
+    async def _investigate(self, question: str, conversation_id: str,
+                           force: bool = False) -> Optional[Dict[str, Any]]:
+        inv = await asyncio.to_thread(self.investigator.inventory, conversation_id)
+        if not inv["docs"]:
+            return None          # spreadsheet-only: the SQL agent does multi-step SQL itself
+        steps = await asyncio.to_thread(self.investigator.plan, question, inv)
+        if not steps:
+            return None
+        # One documents step still benefits when there are several documents:
+        # each file is searched, and files that disagree are flagged instead
+        # of one silently winning. One data step stays with the SQL route.
+        single_doc_lookup = (len(steps) == 1 and steps[0]["source"] == "documents"
+                             and len(inv["docs"]) >= 2)
+        if len(steps) < 2 and not force and not single_doc_lookup:
+            return None
+        logger.info(f"🕵️  Investigating in {len(steps)} steps")
+        return await asyncio.to_thread(self.investigator.run, question, conversation_id, steps, inv)
 
     # ── Hybrid synthesis helpers ──────────────────────────────────────────────
 

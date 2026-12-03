@@ -46,6 +46,7 @@ export const ROUTE_LABEL = {
   hybrid: 'SQL + documents',
   forecast: 'Forecast',
   analysis: 'Why analysis',
+  investigation: 'Multi-step',
   general: 'General',
 };
 

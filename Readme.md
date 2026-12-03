@@ -101,13 +101,28 @@ opens the database read-only. A SQLite authorizer refuses any table outside the 
 blocks tricks like `main.t`, `'t'`, comments and subqueries. Every query also has a time limit. The
 test suite runs prompt-injection, cross-session and destructive questions against a live server.
 
+### Follows one fact to the next, across documents and data
+"How many orders came from the region that switched to SwiftShip?" needs the region from a PDF
+(West) and the count from a spreadsheet (222). The investigator plans the question into linked
+steps, searches every file separately, and keeps an answer only if its quote is really in the
+source. When two files disagree, it shows both values, each with its file. When a fact isn't
+there, it says what it couldn't find. Each answer has a "How this was found" trace with the quotes
+and SQL behind it.
+
+On 18 multi-step questions, the single-shot route answered 11 correctly and the investigator 18,
+including both planted contradictions. Evidence recall went from 0.73 to 1.00, at about 11 s per
+answer instead of 1.5 s. The set is small and I wrote it; see
+[DESIGN_DECISIONS.md §16](DESIGN_DECISIONS.md) for what that does and doesn't show.
+
 ### Tested end to end
 ```bash
-pytest                 # 301 unit tests (~2 min) + 50 API tests against a running server
-pytest -m llm          # 23 answer-quality tests: answers match hand-computed numbers on a messy 1,000-row file
+pytest                 # 336 unit tests (~3 min) + 50 API tests against a running server
+pytest -m llm          # 27 answer-quality tests, including multi-step answers, on hand-computed numbers
 python tests/realdata/fetch.py && pytest -m realdata   # 14 tests on 4 public datasets (Telco, IBM HR, Superstore, reviews)
+python tests/multihop/run_eval.py                      # single-shot vs investigator, side by side
 ```
-See [tests/README.md](tests/README.md).
+See [tests/README.md](tests/README.md). Why every piece is built the way it is, with its trade-offs:
+[DESIGN_DECISIONS.md](DESIGN_DECISIONS.md).
 
 ---
 

@@ -1,0 +1,44 @@
+# Render Blueprint: New > Blueprint, pick this repo. Secrets marked sync: false
+# are asked for once in the dashboard and never stored in git.
+services:
+  - type: web
+    name: analyst-api
+    runtime: python
+    plan: free
+    region: oregon
+    # CPU-only torch first (the default Linux wheel pulls ~2.5 GB of CUDA libs),
+    # then everything else, then bake the two HF models into the build so a cold
+    # start loads them from disk instead of downloading them again.
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu &&
+      pip install -r requirements.txt &&
+      python -c "from sentence_transformers import SentenceTransformer, CrossEncoder;
+      SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2');
+      CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')"
+    startCommand: python main.py
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: HF_HOME
+        value: /opt/render/project/src/.hf-cache
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: DEBUG
+        value: "False"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: MAX_UPLOAD_MB
+        value: "20"
+      - key: DAILY_QUERY_LIMIT
+        value: "300"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: API_KEYS
+        sync: false

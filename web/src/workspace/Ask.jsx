@@ -1,9 +1,65 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, Square, Pin, Code2, FileText, LoaderCircle, CircleAlert } from 'lucide-react';
+import {
+  ArrowUp, Square, Pin, Code2, FileText, LoaderCircle, CircleAlert,
+  CircleCheck, TriangleAlert, CircleX, CircleMinus, ListChecks, Table2,
+} from 'lucide-react';
 import Chart from '../components/Chart';
 import { LogoMark } from '../components/Logo';
 import { renderMarkdown } from '../lib/markdown';
 import { ROUTE_LABEL } from '../lib/format';
+
+// Status always pairs an icon with a label, never colour alone.
+const STEP_STATUS = {
+  found: { label: 'Found', Icon: CircleCheck },
+  conflicting: { label: 'Sources disagree', Icon: TriangleAlert },
+  not_found: { label: 'Not found', Icon: CircleX },
+  blocked: { label: 'Skipped', Icon: CircleMinus },
+};
+const CONFIDENCE = { high: 'High confidence', medium: 'Medium confidence', low: 'Low confidence' };
+
+// How a multi-step answer was reached: each step's question, what it found,
+// the exact quote or SQL behind it, and what it couldn't find.
+function Trace({ inv }) {
+  const steps = inv?.steps || [];
+  if (!steps.length) return null;
+  return (
+    <details className="answer-trace">
+      <summary>
+        <ListChecks aria-hidden="true" />
+        How this was found · {steps.length} {steps.length === 1 ? 'step' : 'steps'}
+        <span className={`trace-conf trace-conf-${inv.confidence}`}>{CONFIDENCE[inv.confidence] || inv.confidence}</span>
+      </summary>
+      <ol className="trace-steps">
+        {steps.map((s) => {
+          const st = STEP_STATUS[s.status] || STEP_STATUS.not_found;
+          return (
+            <li key={s.id} className={`trace-step is-${s.status}`}>
+              <div className="trace-head">
+                <span className="trace-kind" title={s.source === 'data' ? 'Data tables' : 'Documents'}>
+                  {s.source === 'data' ? <Table2 aria-hidden="true" /> : <FileText aria-hidden="true" />}
+                </span>
+                <span className="trace-ask">{s.ask}</span>
+                <span className={`trace-status status-${s.status}`}><st.Icon aria-hidden="true" /> {st.label}</span>
+              </div>
+              {s.answer && s.status !== 'conflicting' && <p className="trace-answer">{s.answer}</p>}
+              {(s.evidence || []).map((e, i) => (
+                <blockquote key={i} className="trace-quote">
+                  “{e.quote}”
+                  <cite>{e.source}{e.page ? `, page ${e.page}` : ''}{s.status === 'conflicting' && e.value ? ` · says ${e.value}` : ''}</cite>
+                </blockquote>
+              ))}
+              {s.sql_query && <pre className="mono trace-sql">{s.sql_query}</pre>}
+              {s.note && s.status !== 'found' && <p className="trace-note">{s.note}</p>}
+              {s.status === 'not_found' && s.searched?.length > 0 && (
+                <p className="trace-note">Searched: {s.searched.join(', ')}</p>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </details>
+  );
+}
 
 function Answer({ msg, question, onPin }) {
   const meta = msg.metadata || {};
@@ -18,7 +74,7 @@ function Answer({ msg, question, onPin }) {
       <div className="msg-body">
         <div className="msg-head">
           <span className="msg-who">Analyst</span>
-          {msg.routing && <span className={`chip ${(msg.routing === 'hybrid' || msg.routing === 'analysis') ? 'chip-coral' : 'chip-forest'}`}>{ROUTE_LABEL[msg.routing] || msg.routing}</span>}
+          {msg.routing && <span className={`chip ${['hybrid', 'analysis', 'investigation'].includes(msg.routing) ? 'chip-coral' : 'chip-forest'}`}>{ROUTE_LABEL[msg.routing] || msg.routing}</span>}
           {msg.pending && !msg.content && <span className="msg-thinking"><LoaderCircle className="spin" aria-hidden="true" /> Working it out…</span>}
         </div>
         {msg.failed && !msg.content ? null : (
@@ -36,6 +92,7 @@ function Answer({ msg, question, onPin }) {
             <Chart spec={plot} height={230} />
           </div>
         )}
+        <Trace inv={meta.investigation} />
         {(meta.sql_query || sources.length > 0) && (
           <div className="answer-meta">
             {meta.sql_query && (

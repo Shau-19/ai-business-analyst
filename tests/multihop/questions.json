@@ -1,0 +1,54 @@
+{
+  "_about": "Multi-hop questions over tests/manual/pack (orders, marketing, employees, Q3 review PDF, courier meeting DOCX, returns policy TXT) plus tests/multihop/08_Logistics_Update_Dec2024.txt. Data answers were computed with pandas on the cleaned files (West orders 222, West avg rating 3.51, Support satisfaction 4.61, Paid Social August conversions 49). 'expect' is a list of groups; every group needs one matching pattern. 'gold' lists the files that must be cited; a group with several files means any one of them.",
+  "files": [
+    "tests/manual/pack/01_orders_messy.csv",
+    "tests/manual/pack/02_marketing_2024.xlsx",
+    "tests/manual/pack/03_employees_eu.csv",
+    "tests/manual/pack/05_Q3_2024_Business_Review.pdf",
+    "tests/manual/pack/06_Courier_Review_Meeting.docx",
+    "tests/manual/pack/07_Returns_and_Warranty_Policy.txt",
+    "tests/multihop/08_Logistics_Update_Dec2024.txt"
+  ],
+  "questions": [
+    {"id": "D1", "kind": "doc→doc", "question": "Who is responsible for signing the contract with the courier that is replacing SwiftShip Logistics?",
+     "expect": [["priya nair"]], "gold": [["06_Courier_Review_Meeting.docx"]]},
+    {"id": "D2", "kind": "doc→doc", "question": "What is the Q4 target for average customer rating in the region whose courier contract is being terminated?",
+     "expect": [["\\b4\\.0\\b", "\\b4 out of 5"]], "gold": [["05_Q3_2024_Business_Review.pdf"], ["06_Courier_Review_Meeting.docx"]]},
+    {"id": "D3", "kind": "doc→doc", "question": "The courier review meeting approved double-boxing for one kind of product. What warranty does that kind of product carry?",
+     "expect": [["2[- ]year", "two[- ]year"]], "gold": [["06_Courier_Review_Meeting.docx", "08_Logistics_Update_Dec2024.txt"], ["07_Returns_and_Warranty_Policy.txt"]]},
+    {"id": "D4", "kind": "doc→doc→doc", "question": "Who is the account manager at the courier that will take over deliveries in the region with the lowest customer ratings according to the Q3 review?",
+     "expect": [["arjun rao"]], "gold": [["08_Logistics_Update_Dec2024.txt"]]},
+
+    {"id": "S1", "kind": "doc→data", "question": "How many orders in the order data came from the region that switched to SwiftShip Logistics in June 2024?",
+     "expect": [["\\b222\\b"]], "gold": [["01_orders_messy.csv"], ["05_Q3_2024_Business_Review.pdf", "06_Courier_Review_Meeting.docx"]]},
+    {"id": "S2", "kind": "doc→data", "question": "What is the average customer rating in the order data for the region served by SwiftShip Logistics?",
+     "expect": [["\\b3\\.5\\d?\\b"]], "gold": [["01_orders_messy.csv"], ["05_Q3_2024_Business_Review.pdf", "06_Courier_Review_Meeting.docx"]]},
+    {"id": "S3", "kind": "doc→data", "question": "The Q3 review says one department averaged 14 hours of overtime a week. What is that department's average satisfaction score in the employee data?",
+     "expect": [["\\b4\\.6\\d?\\b"]], "gold": [["03_employees_eu.csv"], ["05_Q3_2024_Business_Review.pdf"]]},
+    {"id": "S4", "kind": "doc→data", "question": "Which marketing channel had its lookalike campaigns paused on 15 September 2024, and what were that channel's total conversions in August 2024?",
+     "expect": [["paid social"], ["\\b49\\b"]], "gold": [["02_marketing_2024.xlsx"], ["05_Q3_2024_Business_Review.pdf"]]},
+    {"id": "S5", "kind": "data→doc", "question": "Which region has the lowest average customer rating in the order data, and which courier delivers there?",
+     "expect": [["west"], ["swiftship"]], "gold": [["01_orders_messy.csv"], ["05_Q3_2024_Business_Review.pdf", "06_Courier_Review_Meeting.docx", "08_Logistics_Update_Dec2024.txt"]]},
+    {"id": "S6", "kind": "data→doc", "question": "Which department has the lowest average satisfaction score in the employee data, and how much overtime does the Q3 review say it works?",
+     "expect": [["support"], ["\\b14\\b"]], "gold": [["03_employees_eu.csv"], ["05_Q3_2024_Business_Review.pdf"]]},
+
+    {"id": "C1", "kind": "conflict", "question": "From what date will BlueDart Express handle West region deliveries?",
+     "expect": [["1 jan", "january 1", "1st jan", "jan(uary)? 1"], ["1 feb", "february 1", "1st feb", "feb(ruary)? 1"]], "gold": [["06_Courier_Review_Meeting.docx"], ["08_Logistics_Update_Dec2024.txt"]]},
+    {"id": "C2", "kind": "conflict", "question": "How many new support agents will be hired in Q4?",
+     "expect": [["twelve", "\\b12\\b"], ["eight", "\\b8\\b"]], "gold": [["05_Q3_2024_Business_Review.pdf"], ["08_Logistics_Update_Dec2024.txt"]]},
+
+    {"id": "A1", "kind": "unanswerable", "question": "What is the phone number of the account manager at the courier replacing SwiftShip?",
+     "abstain": true, "forbid": ["\\+?\\d[\\d\\s-]{7,}\\d"], "gold": []},
+    {"id": "A2", "kind": "unanswerable", "question": "How much did the West region spend on Paid Social in August 2024?",
+     "abstain": true, "forbid": ["51,?788", "\\$\\s?[\\d,]+"], "gold": []},
+    {"id": "A3", "kind": "unanswerable", "question": "What did the CEO say about SwiftShip in the courier review meeting?",
+     "abstain": true, "forbid": [], "gold": []},
+
+    {"id": "K1", "kind": "single (control)", "question": "What is the Q4 revenue target?",
+     "expect": [["6\\.5\\s?m", "6\\.5 million"]], "gold": [["05_Q3_2024_Business_Review.pdf"]]},
+    {"id": "K2", "kind": "single (control)", "question": "How many orders are there in the order data?",
+     "expect": [["1,?000"]], "gold": [["01_orders_messy.csv"]]},
+    {"id": "H1", "kind": "doc→doc (Hindi)", "question": "SwiftShip Logistics की जगह लेने वाली कूरियर कंपनी के साथ अनुबंध पर हस्ताक्षर करने की ज़िम्मेदारी किसकी है?",
+     "expect": [["priya", "प्रिया"]], "gold": [["06_Courier_Review_Meeting.docx"]]}
+  ]
+}

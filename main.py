@@ -759,6 +759,7 @@ async def query_stream(
                 "data":            result.get("data", []),
                 "sql_query":       result.get("sql_query"),
                 "sources":         result.get("sources", []),
+                "investigation":   result.get("investigation"),
                 "error":           result.get("error"),
                 "conversation_id": cid,
             })
@@ -778,8 +779,9 @@ async def query_stream(
                 routing=result.get("routing"),
                 plot=meta.get("plot"),   # so the chart (and its Pin button) survives a reload
                 metadata={
-                    "sql_query": result.get("sql_query"),
-                    "sources":   result.get("sources", []),
+                    "sql_query":     result.get("sql_query"),
+                    "sources":       result.get("sources", []),
+                    "investigation": meta.get("investigation"),
                 },
             )
 

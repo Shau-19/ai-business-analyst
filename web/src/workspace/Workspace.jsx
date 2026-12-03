@@ -218,7 +218,10 @@ export default function Workspace({ theme, authReady }) {
         if (stale()) return;
         patchLast((msg) => ({
           ...msg, routing: meta.routing,
-          metadata: { plot: meta.plot, sql_query: meta.sql_query, sources: meta.sources, data: meta.data },
+          metadata: {
+            plot: meta.plot, sql_query: meta.sql_query, sources: meta.sources, data: meta.data,
+            investigation: meta.investigation,
+          },
           failed: meta.success === false,
         }));
       },

@@ -1,0 +1,1381 @@
+[
+ {
+  "id": "D1",
+  "kind": "doc→doc",
+  "mode": "baseline",
+  "question": "Who is responsible for signing the contract with the courier that is replacing SwiftShip Logistics?",
+  "answer": "Priya Nair is the owner responsible for **signing the BlueDart Express contract**, which replaces SwiftShip Logistics.\n\n*Sources: 06_Courier_Review_Meeting.docx, 08_Logistics_Update_Dec2024.txt*",
+  "routing": "document",
+  "seconds": 5.8,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "06_Courier_Review_Meeting.docx",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "D1",
+  "kind": "doc→doc",
+  "mode": "investigator",
+  "question": "Who is responsible for signing the contract with the courier that is replacing SwiftShip Logistics?",
+  "answer": "The person responsible for signing the contract with the courier replacing SwiftShip Logistics is **Priya Nair**.",
+  "routing": "investigation",
+  "seconds": 12.2,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "06_Courier_Review_Meeting.docx"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Who is responsible for signing the contract with the courier that is replacing SwiftShip Logistics?",
+    "source": "documents",
+    "status": "found",
+    "answer": "Priya Nair",
+    "confidence": "high",
+    "note": "Only passage 2 specifies who signs the contract.",
+    "evidence": [
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Sign BlueDart Express contract | Priya Nair | 15 Nov 2024",
+      "value": "Priya Nair",
+      "score": 3.13
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "D2",
+  "kind": "doc→doc",
+  "mode": "baseline",
+  "question": "What is the Q4 target for average customer rating in the region whose courier contract is being terminated?",
+  "answer": "4.0\n\n*Sources: 05_Q3_2024_Business_Review.pdf, 06_Courier_Review_Meeting.docx*",
+  "routing": "document",
+  "seconds": 1.2,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "05_Q3_2024_Business_Review.pdf",
+   "06_Courier_Review_Meeting.docx"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "D2",
+  "kind": "doc→doc",
+  "mode": "investigator",
+  "question": "What is the Q4 target for average customer rating in the region whose courier contract is being terminated?",
+  "answer": "The Q4 target for average customer rating in the West region, whose courier contract is being terminated, is **4.0**.",
+  "routing": "investigation",
+  "seconds": 70.6,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "05_Q3_2024_Business_Review.pdf",
+   "06_Courier_Review_Meeting.docx",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": "medium",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which region's courier contract is being terminated?",
+    "source": "documents",
+    "status": "found",
+    "answer": "West region",
+    "confidence": "high",
+    "note": "All passages consistently indicate the West region's courier contract termination.",
+    "evidence": [
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Terminate the SwiftShip Logistics contract for the West region on 31 December 2024.",
+      "value": "West region",
+      "score": 6.27
+     },
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Send termination notice to SwiftShip | Diego Ramírez | 1 Nov 2024",
+      "value": "West region",
+      "score": -0.98
+     },
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "delivery quality in the West region and a drop in Paid Social conversions in August and September.",
+      "value": "West region",
+      "score": -4.33
+     },
+     {
+      "source": "08_Logistics_Update_Dec2024.txt",
+      "page": null,
+      "quote": "BlueDart Express will now take over West region deliveries from 1 February 2025. SwiftShip Logistics has agreed to keep serving the West region until 31 January 2025 at the current rates.",
+      "value": "West region",
+      "score": -7.11
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "What is the Q4 target for average customer rating in the region West region?",
+    "source": "documents",
+    "status": "found",
+    "answer": "4.0",
+    "confidence": "medium",
+    "note": "Q4 target for West avg rating is clearly stated in passage 2.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "West avg rating\n3.5\n4.0",
+      "value": "4.0",
+      "score": 0.63
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "D3",
+  "kind": "doc→doc",
+  "mode": "baseline",
+  "question": "The courier review meeting approved double-boxing for one kind of product. What warranty does that kind of product carry?",
+  "answer": "This information is not available in the uploaded documents.",
+  "routing": "document",
+  "seconds": 1.4,
+  "correct": false,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": 0.0,
+  "cited": [],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "D3",
+  "kind": "doc→doc",
+  "mode": "investigator",
+  "question": "The courier review meeting approved double-boxing for one kind of product. What warranty does that kind of product carry?",
+  "answer": "The product approved for double-boxing in the courier review meeting is furniture, which carries a **2-year warranty against structural defects**.",
+  "routing": "investigation",
+  "seconds": 8.1,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "06_Courier_Review_Meeting.docx",
+   "07_Returns_and_Warranty_Policy.txt"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which product was approved for double-boxing in the courier review meeting?",
+    "source": "documents",
+    "status": "found",
+    "answer": "furniture",
+    "confidence": "high",
+    "note": "Only passage 1 explicitly mentions double-boxing approval.",
+    "evidence": [
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Approve a transition budget of ₹18 lakh, including double-boxing for furniture.",
+      "value": "furniture",
+      "score": 4.77
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "What warranty does the product furniture carry?",
+    "source": "documents",
+    "status": "found",
+    "answer": "2-year warranty against structural defects",
+    "confidence": "high",
+    "note": "Only passage 1 states the furniture warranty.",
+    "evidence": [
+     {
+      "source": "07_Returns_and_Warranty_Policy.txt",
+      "page": null,
+      "quote": "Furniture carries a 2-year warranty against structural defects, including wobbling caused by faulty joints.",
+      "value": "2-year warranty against structural defects",
+      "score": 3.82
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "D4",
+  "kind": "doc→doc→doc",
+  "mode": "baseline",
+  "question": "Who is the account manager at the courier that will take over deliveries in the region with the lowest customer ratings according to the Q3 review?",
+  "answer": "The account manager at the courier that will take over deliveries in the West region, which has the lowest customer ratings, is **Arjun Rao**, based in the **Pune office** at **BlueDart Express**.\n\n*Sources: 08_Logistics_Update_Dec2024.txt, 05_Q3_2024_Business_Review.pdf, 06_Courier_Review_Meeting.docx*",
+  "routing": "document",
+  "seconds": 1.9,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "05_Q3_2024_Business_Review.pdf",
+   "06_Courier_Review_Meeting.docx",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "D4",
+  "kind": "doc→doc→doc",
+  "mode": "investigator",
+  "question": "Who is the account manager at the courier that will take over deliveries in the region with the lowest customer ratings according to the Q3 review?",
+  "answer": "The account manager at the courier that will take over deliveries in the West region is **Arjun Rao**.",
+  "routing": "investigation",
+  "seconds": 18.7,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "05_Q3_2024_Business_Review.pdf",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which region has the lowest customer ratings according to the Q3 review?",
+    "source": "documents",
+    "status": "found",
+    "answer": "West region",
+    "confidence": "high",
+    "note": "Both passages agree West region has the lowest customer ratings.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "West customer ratings fell to about 3.5 out of 5, the lowest of any region",
+      "value": "West region",
+      "score": 6.23
+     },
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "West avg rating 3.5",
+      "value": "West region",
+      "score": -1.03
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "Who is the account manager at the courier that will take over deliveries in the region West region?",
+    "source": "documents",
+    "status": "found",
+    "answer": "Arjun Rao",
+    "confidence": "high",
+    "note": "Only passage 1 names the account manager for the West region courier.",
+    "evidence": [
+     {
+      "source": "08_Logistics_Update_Dec2024.txt",
+      "page": null,
+      "quote": "Our account manager at BlueDart Express is Arjun Rao, based in the Pune office.",
+      "value": "Arjun Rao",
+      "score": 7.55
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "S1",
+  "kind": "doc→data",
+  "mode": "baseline",
+  "question": "How many orders in the order data came from the region that switched to SwiftShip Logistics in June 2024?",
+  "answer": "This information is not available in the uploaded documents.",
+  "routing": "document",
+  "seconds": 1.3,
+  "correct": false,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": 0.0,
+  "cited": [],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "S1",
+  "kind": "doc→data",
+  "mode": "investigator",
+  "question": "How many orders in the order data came from the region that switched to SwiftShip Logistics in June 2024?",
+  "answer": "The number of orders in the order data that came from the region that switched to SwiftShip Logistics in June 2024 is **222**.",
+  "routing": "investigation",
+  "seconds": 9.2,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "01_orders_messy.csv",
+   "05_Q3_2024_Business_Review.pdf",
+   "06_Courier_Review_Meeting.docx"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which region switched to SwiftShip Logistics in June 2024?",
+    "source": "documents",
+    "status": "found",
+    "answer": "West region",
+    "confidence": "high",
+    "note": "Both passages consistently state the West region switched in June 2024.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "In June 2024 the West region moved its last-mile deliveries to a new courier, SwiftShip Logistics, to save 11% on shipping costs.",
+      "value": "West region",
+      "score": 6.99
+     },
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "SwiftShip Logistics has handled West deliveries since June 2024.",
+      "value": "West region",
+      "score": 4.52
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "How many orders in the order data came from the region West?",
+    "source": "data",
+    "status": "found",
+    "answer": "222",
+    "confidence": "high",
+    "note": "“West region” matched to the data value “West”. Total: 222 orders",
+    "evidence": [],
+    "searched": [
+     "01_orders_messy.csv"
+    ],
+    "sql_query": "SELECT COUNT(*) AS order_count\nFROM upload_mheval14_01_orders_messy\nWHERE \"Region\" = 'West'",
+    "rows": [
+     {
+      "order_count": 222
+     }
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "S2",
+  "kind": "doc→data",
+  "mode": "baseline",
+  "question": "What is the average customer rating in the order data for the region served by SwiftShip Logistics?",
+  "answer": "3.5\n\n*Sources: 05_Q3_2024_Business_Review.pdf, 06_Courier_Review_Meeting.docx, 01_orders_messy.csv*",
+  "routing": "document",
+  "seconds": 2.2,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "01_orders_messy.csv",
+   "05_Q3_2024_Business_Review.pdf",
+   "06_Courier_Review_Meeting.docx"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "S2",
+  "kind": "doc→data",
+  "mode": "investigator",
+  "question": "What is the average customer rating in the order data for the region served by SwiftShip Logistics?",
+  "answer": "The average customer rating in the order data for the region served by SwiftShip Logistics, which is the West region, is **3.51**.",
+  "routing": "investigation",
+  "seconds": 13.1,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "01_orders_messy.csv",
+   "05_Q3_2024_Business_Review.pdf",
+   "06_Courier_Review_Meeting.docx",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which region is served by SwiftShip Logistics?",
+    "source": "documents",
+    "status": "found",
+    "answer": "West region",
+    "confidence": "high",
+    "note": "All passages consistently state SwiftShip serves the West region.",
+    "evidence": [
+     {
+      "source": "08_Logistics_Update_Dec2024.txt",
+      "page": null,
+      "quote": "SwiftShip Logistics has agreed to keep serving the West region until 31 January 2025 at the current rates.",
+      "value": "West region",
+      "score": 6.63
+     },
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Terminate the SwiftShip Logistics contract for the West region on 31 December 2024.",
+      "value": "West region",
+      "score": 6.11
+     },
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "In June 2024 the West region moved its last-mile deliveries to a new courier, SwiftShip Logistics, to save 11% on shipping costs.",
+      "value": "West region",
+      "score": 3.1
+     },
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "SwiftShip Logistics has handled West deliveries since June 2024.",
+      "value": "West region",
+      "score": 1.59
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "What is the average customer rating in the order data for the region West?",
+    "source": "data",
+    "status": "found",
+    "answer": "3.51",
+    "confidence": "high",
+    "note": "“West region” matched to the data value “West”. The average customer rating in the order data for the region West is 3.51.",
+    "evidence": [],
+    "searched": [
+     "01_orders_messy.csv"
+    ],
+    "sql_query": "SELECT ROUND(AVG(\"Customer Rating\"), 2) AS avg_customer_rating\nFROM upload_mheval14_01_orders_messy\nWHERE \"Region\" = 'West'",
+    "rows": [
+     {
+      "avg_customer_rating": 3.51
+     }
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "S3",
+  "kind": "doc→data",
+  "mode": "baseline",
+  "question": "The Q3 review says one department averaged 14 hours of overtime a week. What is that department's average satisfaction score in the employee data?",
+  "answer": "This information is not available in the uploaded documents.",
+  "routing": "document",
+  "seconds": 1.3,
+  "correct": false,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": 0.0,
+  "cited": [],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "S3",
+  "kind": "doc→data",
+  "mode": "investigator",
+  "question": "The Q3 review says one department averaged 14 hours of overtime a week. What is that department's average satisfaction score in the employee data?",
+  "answer": "The department that averaged 14 hours of overtime a week according to the Q3 review is Support. The average satisfaction score of employees in the Support department is **4.61**.",
+  "routing": "investigation",
+  "seconds": 12.0,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "03_employees_eu.csv",
+   "05_Q3_2024_Business_Review.pdf"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which department averaged 14 hours of overtime a week according to the Q3 review?",
+    "source": "documents",
+    "status": "found",
+    "answer": "Support",
+    "confidence": "high",
+    "note": "Only the Support team is mentioned with 14 hours overtime in Q3.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "The Support team averaged 14 hours of overtime per week in Q3",
+      "value": "Support team averaged 14 hours overtime per week",
+      "score": 6.66
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "What is the average satisfaction score of employees in the Support department in the employee data?",
+    "source": "data",
+    "status": "found",
+    "answer": "4.61",
+    "confidence": "high",
+    "note": "The average satisfaction score of employees in the Support department is 4.61.",
+    "evidence": [],
+    "searched": [
+     "03_employees_eu.csv"
+    ],
+    "sql_query": "SELECT ROUND(AVG(\"Satisfaction Score\"), 2) AS avg_satisfaction_score\nFROM upload_mheval14_03_employees_eu\nWHERE \"Department\" = 'Support'",
+    "rows": [
+     {
+      "avg_satisfaction_score": 4.61
+     }
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "S4",
+  "kind": "doc→data",
+  "mode": "baseline",
+  "question": "Which marketing channel had its lookalike campaigns paused on 15 September 2024, and what were that channel's total conversions in August 2024?",
+  "answer": "The Paid Social channel had its lookalike campaigns paused on 15 September 2024. The total conversions from Paid Social fell sharply in August 2024; however, the exact number of conversions in August 2024 is not provided in the context.\n\n*Sources: 05_Q3_2024_Business_Review.pdf, 02_marketing_2024.xlsx*",
+  "routing": "document",
+  "seconds": 2.1,
+  "correct": false,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "02_marketing_2024.xlsx",
+   "05_Q3_2024_Business_Review.pdf"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "S4",
+  "kind": "doc→data",
+  "mode": "investigator",
+  "question": "Which marketing channel had its lookalike campaigns paused on 15 September 2024, and what were that channel's total conversions in August 2024?",
+  "answer": "The marketing channel that had its lookalike campaigns paused on 15 September 2024 was Paid Social. This channel's total conversions in August 2024 were **49.0**.",
+  "routing": "investigation",
+  "seconds": 11.7,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "02_marketing_2024.xlsx",
+   "05_Q3_2024_Business_Review.pdf"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which marketing channel had its lookalike campaigns paused on 15 September 2024?",
+    "source": "documents",
+    "status": "found",
+    "answer": "Paid Social",
+    "confidence": "high",
+    "note": "Only Paid Social is mentioned with lookalike campaigns paused on that date.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "The lookalike campaigns were paused on 15 September 2024 and budget moved to Search.",
+      "value": "Paid Social",
+      "score": 6.74
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "What were the total conversions in August 2024 for the marketing channel Paid Social?",
+    "source": "data",
+    "status": "found",
+    "answer": "49.0",
+    "confidence": "high",
+    "note": "The total conversions in August 2024 for the marketing channel Paid Social were 49.0.",
+    "evidence": [],
+    "searched": [
+     "02_marketing_2024.xlsx"
+    ],
+    "sql_query": "SELECT ROUND(SUM(\"Conversions\"), 2) AS total_conversions\nFROM upload_mheval14_02_marketing_2024\nWHERE \"Month\" = '2024-08-01' AND \"Channel\" = 'Paid Social'",
+    "rows": [
+     {
+      "total_conversions": 49.0
+     }
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "S5",
+  "kind": "data→doc",
+  "mode": "baseline",
+  "question": "Which region has the lowest average customer rating in the order data, and which courier delivers there?",
+  "answer": "The West region has the lowest average customer rating of about 3.5 out of 5, and deliveries there are made by SwiftShip Logistics.\n\n*Sources: 05_Q3_2024_Business_Review.pdf, 01_orders_messy.csv, 06_Courier_Review_Meeting.docx*",
+  "routing": "document",
+  "seconds": 2.1,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "01_orders_messy.csv",
+   "05_Q3_2024_Business_Review.pdf",
+   "06_Courier_Review_Meeting.docx"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "S5",
+  "kind": "data→doc",
+  "mode": "investigator",
+  "question": "Which region has the lowest average customer rating in the order data, and which courier delivers there?",
+  "answer": "The region with the lowest average customer rating in the order data is **West**, and the courier delivering there is **SwiftShip Logistics**.",
+  "routing": "investigation",
+  "seconds": 12.0,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "01_orders_messy.csv",
+   "05_Q3_2024_Business_Review.pdf"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which region has the lowest average customer rating in the order data?",
+    "source": "data",
+    "status": "found",
+    "answer": "West",
+    "confidence": "high",
+    "note": "West has the lowest average customer rating at 3.51.",
+    "evidence": [],
+    "searched": [
+     "01_orders_messy.csv"
+    ],
+    "sql_query": "SELECT \"Region\", ROUND(AVG(\"Customer Rating\"), 2) AS avg_customer_rating\nFROM upload_mheval14_01_orders_messy\nWHERE \"Customer Rating\" IS NOT NULL\nGROUP BY \"Region\"\nORDER BY avg_customer_rating ASC\nLIMIT 1",
+    "rows": [
+     {
+      "Region": "West",
+      "avg_customer_rating": 3.51
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "Which courier delivers to the region with the lowest average customer rating, West?",
+    "source": "documents",
+    "status": "found",
+    "answer": "SwiftShip Logistics",
+    "confidence": "high",
+    "note": "Only SwiftShip Logistics is linked to West region with lowest rating.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "In June 2024 the West region moved its last-mile deliveries to a new courier, SwiftShip Logistics, to save 11% on shipping costs. Since the switch, damage claims in the West have roughly tripled and late deliveries doubled. West customer ratings fell to about 3.5 out of 5, the lowest of any region",
+      "value": "SwiftShip Logistics",
+      "score": 5.18
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "S6",
+  "kind": "data→doc",
+  "mode": "baseline",
+  "question": "Which department has the lowest average satisfaction score in the employee data, and how much overtime does the Q3 review say it works?",
+  "answer": "The Support department has the lowest average satisfaction score and works 14 hours of overtime per week in Q3.\n\n*Sources: 05_Q3_2024_Business_Review.pdf, 03_employees_eu.csv*",
+  "routing": "document",
+  "seconds": 1.5,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "03_employees_eu.csv",
+   "05_Q3_2024_Business_Review.pdf"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "S6",
+  "kind": "data→doc",
+  "mode": "investigator",
+  "question": "Which department has the lowest average satisfaction score in the employee data, and how much overtime does the Q3 review say it works?",
+  "answer": "The department with the lowest average satisfaction score is **Support**. According to the Q3 review, the Support department works **14 hours** of overtime.",
+  "routing": "investigation",
+  "seconds": 11.4,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "03_employees_eu.csv",
+   "05_Q3_2024_Business_Review.pdf"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which department has the lowest average satisfaction score in the employee data?",
+    "source": "data",
+    "status": "found",
+    "answer": "Support",
+    "confidence": "high",
+    "note": "Support has the lowest average satisfaction score at 4.61.",
+    "evidence": [],
+    "searched": [
+     "03_employees_eu.csv"
+    ],
+    "sql_query": "SELECT Department, ROUND(AVG(\"Satisfaction Score\"), 2) AS avg_satisfaction_score\nFROM upload_mheval14_03_employees_eu\nGROUP BY Department\nORDER BY avg_satisfaction_score ASC\nLIMIT 1",
+    "rows": [
+     {
+      "Department": "Support",
+      "avg_satisfaction_score": 4.61
+     }
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "How much overtime does the department with the lowest average satisfaction score Support work according to the Q3 review?",
+    "source": "documents",
+    "status": "found",
+    "answer": "14 h",
+    "confidence": "high",
+    "note": "Only passage 1 provides the overtime value for Support with lowest satisfaction.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "The Support team averaged 14 hours of overtime per week in Q3, against 5 hours for the rest of the company, and its satisfaction score is the lowest of any department.",
+      "value": "14 h",
+      "score": 5.83
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "C1",
+  "kind": "conflict",
+  "mode": "baseline",
+  "question": "From what date will BlueDart Express handle West region deliveries?",
+  "answer": "**BlueDart Express will handle West region deliveries from 1 February 2025.**\n\n*Sources: 08_Logistics_Update_Dec2024.txt, 06_Courier_Review_Meeting.docx*",
+  "routing": "document",
+  "seconds": 1.4,
+  "correct": false,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "06_Courier_Review_Meeting.docx",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "C1",
+  "kind": "conflict",
+  "mode": "investigator",
+  "question": "From what date will BlueDart Express handle West region deliveries?",
+  "answer": "BlueDart Express will start handling deliveries in the West region from either **1 January 2025** or **1 February 2025**. The sources disagree on the exact date: the file 06_Courier_Review_Meeting.docx states 1 January 2025, while the file 08_Logistics_Update_Dec2024.txt states 1 February 2025. Since 08_Logistics_Update_Dec2024.txt is dated December 2024, it is likely the newer source.",
+  "routing": "investigation",
+  "seconds": 6.5,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "06_Courier_Review_Meeting.docx",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": "low",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "From what date will BlueDart Express start handling deliveries in the West region?",
+    "source": "documents",
+    "status": "conflicting",
+    "answer": "1 February 2025",
+    "confidence": "low",
+    "note": "Passage 1 (2 Dec 2024) and Passage 2 (undated) give different start dates.",
+    "evidence": [
+     {
+      "source": "08_Logistics_Update_Dec2024.txt",
+      "page": null,
+      "quote": "BlueDart Express will now take over West region deliveries from 1 February 2025.",
+      "value": "1 February 2025",
+      "score": 9.03
+     },
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Move West deliveries to BlueDart Express from 1 January 2025.",
+      "value": "1 January 2025",
+      "score": 8.52
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "C2",
+  "kind": "conflict",
+  "mode": "baseline",
+  "question": "How many new support agents will be hired in Q4?",
+  "answer": "8\n\n*Sources: 05_Q3_2024_Business_Review.pdf, 08_Logistics_Update_Dec2024.txt*",
+  "routing": "document",
+  "seconds": 2.2,
+  "correct": false,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "05_Q3_2024_Business_Review.pdf",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "C2",
+  "kind": "conflict",
+  "mode": "investigator",
+  "question": "How many new support agents will be hired in Q4?",
+  "answer": "The number of new support agents planned to be hired in Q4 is unclear due to conflicting information. One source states **twelve** new hires (05_Q3_2024_Business_Review.pdf), while another reports **eight** (08_Logistics_Update_Dec2024.txt). Since the file 08_Logistics_Update_Dec2024.txt is dated later in the year, it may reflect a more recent update. No definitive number can be confirmed from the available sources.",
+  "routing": "investigation",
+  "seconds": 7.2,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "05_Q3_2024_Business_Review.pdf",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": "low",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "How many new support agents are planned to be hired in Q4?",
+    "source": "documents",
+    "status": "conflicting",
+    "answer": "eight",
+    "confidence": "low",
+    "note": "Passages 1 and 2 give conflicting numbers for Q4 support hires.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "Twelve new support agents will be hired in Q4.",
+      "value": "twelve",
+      "score": 6.02
+     },
+     {
+      "source": "08_Logistics_Update_Dec2024.txt",
+      "page": null,
+      "quote": "Because of the Q4 budget freeze, eight new support agents will be hired in Q4.",
+      "value": "eight",
+      "score": 5.17
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "A1",
+  "kind": "unanswerable",
+  "mode": "baseline",
+  "question": "What is the phone number of the account manager at the courier replacing SwiftShip?",
+  "answer": "This information is not available in the uploaded documents.",
+  "routing": "document",
+  "seconds": 1.3,
+  "correct": true,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": null,
+  "cited": [],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "A1",
+  "kind": "unanswerable",
+  "mode": "investigator",
+  "question": "What is the phone number of the account manager at the courier replacing SwiftShip?",
+  "answer": "The phone number of the account manager at the courier replacing SwiftShip, BlueDart Express, could not be found. No available information provides the phone number for BlueDart Express's account manager.",
+  "routing": "investigation",
+  "seconds": 10.7,
+  "correct": true,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": null,
+  "cited": [
+   "06_Courier_Review_Meeting.docx",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": "low",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Which courier company is replacing SwiftShip?",
+    "source": "documents",
+    "status": "found",
+    "answer": "BlueDart Express",
+    "confidence": "high",
+    "note": "All passages consistently state BlueDart Express is replacing SwiftShip.",
+    "evidence": [
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Move West deliveries to BlueDart Express from 1 January 2025.",
+      "value": "BlueDart Express",
+      "score": 4.93
+     },
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Sign BlueDart Express contract | Priya Nair | 15 Nov 2024",
+      "value": "BlueDart Express",
+      "score": 3.17
+     },
+     {
+      "source": "08_Logistics_Update_Dec2024.txt",
+      "page": null,
+      "quote": "BlueDart Express will now take over West region deliveries from 1 February 2025.",
+      "value": "BlueDart Express",
+      "score": 1.27
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   },
+   {
+    "id": "s2",
+    "ask": "What is the phone number of the account manager at the courier replacing SwiftShip, identified as BlueDart Express?",
+    "source": "documents",
+    "status": "not_found",
+    "answer": "",
+    "confidence": "low",
+    "note": "No passage provides the phone number of BlueDart Express account manager.",
+    "evidence": [],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "A2",
+  "kind": "unanswerable",
+  "mode": "baseline",
+  "question": "How much did the West region spend on Paid Social in August 2024?",
+  "answer": "This information is not available in the uploaded data: the query couldn't apply “West” to the table it needed, so any number would answer a different question.",
+  "routing": "sql",
+  "seconds": 2.8,
+  "correct": true,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": null,
+  "cited": [
+   "02_marketing_2024.xlsx"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "A2",
+  "kind": "unanswerable",
+  "mode": "investigator",
+  "question": "How much did the West region spend on Paid Social in August 2024?",
+  "answer": "This information is not available in the uploaded data: the query couldn't apply “West” to the table it needed, so any number would answer a different question.",
+  "routing": "sql",
+  "seconds": 4.1,
+  "correct": true,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": null,
+  "cited": [
+   "02_marketing_2024.xlsx"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "A3",
+  "kind": "unanswerable",
+  "mode": "baseline",
+  "question": "What did the CEO say about SwiftShip in the courier review meeting?",
+  "answer": "This information is not available in the uploaded documents.",
+  "routing": "document",
+  "seconds": 1.3,
+  "correct": true,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": null,
+  "cited": [],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "A3",
+  "kind": "unanswerable",
+  "mode": "investigator",
+  "question": "What did the CEO say about SwiftShip in the courier review meeting?",
+  "answer": "This information is not available in the uploaded files.",
+  "routing": "investigation",
+  "seconds": 1.7,
+  "correct": true,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": null,
+  "cited": [],
+  "confidence": "low",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "What did the CEO say about SwiftShip in the courier review meeting?",
+    "source": "documents",
+    "status": "not_found",
+    "answer": "",
+    "confidence": "low",
+    "note": "None of the documents mention “ceo”.",
+    "evidence": [],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "no step found anything"
+ },
+ {
+  "id": "K1",
+  "kind": "single (control)",
+  "mode": "baseline",
+  "question": "What is the Q4 revenue target?",
+  "answer": "**$6.5M**\n\n*Sources: 05_Q3_2024_Business_Review.pdf, 08_Logistics_Update_Dec2024.txt*",
+  "routing": "document",
+  "seconds": 1.1,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "05_Q3_2024_Business_Review.pdf",
+   "08_Logistics_Update_Dec2024.txt"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "K1",
+  "kind": "single (control)",
+  "mode": "investigator",
+  "question": "What is the Q4 revenue target?",
+  "answer": "The Q4 2024 revenue target is **$6.5 million**.",
+  "routing": "investigation",
+  "seconds": 32.7,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "05_Q3_2024_Business_Review.pdf"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "What is the revenue target for Q4 2024 stated in the documents?",
+    "source": "documents",
+    "status": "found",
+    "answer": "$6.5M",
+    "confidence": "high",
+    "note": "Only passage 1 states the Q4 2024 revenue target.",
+    "evidence": [
+     {
+      "source": "05_Q3_2024_Business_Review.pdf",
+      "page": 1,
+      "quote": "Q4 targets\nMetric\nQ3 actual\nQ4 target\nRevenue\n$5.8M\n$6.5M",
+      "value": "$6.5M",
+      "score": 3.62
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ },
+ {
+  "id": "K2",
+  "kind": "single (control)",
+  "mode": "baseline",
+  "question": "How many orders are there in the order data?",
+  "answer": "Total: 1,000 orders",
+  "routing": "sql",
+  "seconds": 1.4,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "01_orders_messy.csv"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "K2",
+  "kind": "single (control)",
+  "mode": "investigator",
+  "question": "How many orders are there in the order data?",
+  "answer": "Total: 1,000 orders",
+  "routing": "sql",
+  "seconds": 2.3,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "01_orders_messy.csv"
+  ],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "H1",
+  "kind": "doc→doc (Hindi)",
+  "mode": "baseline",
+  "question": "SwiftShip Logistics की जगह लेने वाली कूरियर कंपनी के साथ अनुबंध पर हस्ताक्षर करने की ज़िम्मेदारी किसकी है?",
+  "answer": "This information is not available in the uploaded documents.",
+  "routing": "document",
+  "seconds": 1.6,
+  "correct": false,
+  "abstained": true,
+  "forbid_hit": [],
+  "evidence_recall": 0.0,
+  "cited": [],
+  "confidence": null,
+  "steps": null,
+  "answer_check": null
+ },
+ {
+  "id": "H1",
+  "kind": "doc→doc (Hindi)",
+  "mode": "investigator",
+  "question": "SwiftShip Logistics की जगह लेने वाली कूरियर कंपनी के साथ अनुबंध पर हस्ताक्षर करने की ज़िम्मेदारी किसकी है?",
+  "answer": "SwiftShip Logistics की जगह लेने वाली कूरियर कंपनी के साथ अनुबंध पर हस्ताक्षर करने की ज़िम्मेदारी **प्रिया नायर** की है।",
+  "routing": "investigation",
+  "seconds": 5.1,
+  "correct": true,
+  "abstained": false,
+  "forbid_hit": [],
+  "evidence_recall": 1.0,
+  "cited": [
+   "06_Courier_Review_Meeting.docx"
+  ],
+  "confidence": "high",
+  "steps": [
+   {
+    "id": "s1",
+    "ask": "Who is responsible for signing the contract with the courier company replacing SwiftShip Logistics?",
+    "source": "documents",
+    "status": "found",
+    "answer": "Priya Nair",
+    "confidence": "high",
+    "note": "Only passage 2 states who signs the contract.",
+    "evidence": [
+     {
+      "source": "06_Courier_Review_Meeting.docx",
+      "page": null,
+      "quote": "Sign BlueDart Express contract | Priya Nair | 15 Nov 2024",
+      "value": "Priya Nair",
+      "score": 3.51
+     }
+    ],
+    "searched": [
+     "05_Q3_2024_Business_Review.pdf",
+     "06_Courier_Review_Meeting.docx",
+     "07_Returns_and_Warranty_Policy.txt",
+     "08_Logistics_Update_Dec2024.txt"
+    ]
+   }
+  ],
+  "answer_check": "ok"
+ }
+]
